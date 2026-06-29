@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="description" content="Order premium custom cakes in Lagos, Nigeria. Handmade birthday cakes, wedding cakes & celebration cakes. Freshly baked with love. Delivery across Lagos.">
+   <meta name="keywords" content="cake Lagos, Nigerian bakery, custom cakes Nigeria, birthday cake Lagos, wedding cake Nigeria, order cake online Lagos">
+   <meta name="robots" content="index, follow">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <!--=============== FAVICON ===============-->
+   <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+   <!--=============== REMIXICONS ===============-->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css">
+
+   <!--=============== SWIPER CSS ===============-->
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+   <!--=============== CSS ===============-->
+   <link rel="stylesheet" href="assets/css/styles.css">
+
+   <title>Delizia Cakes NG | Premium Custom Cakes in Lagos, Nigeria</title>
+</head>
+<body>
+   <!--==================== HEADER & NAV ====================-->
+   <header class="header" id="header">
+      <nav class="nav container">
+         <a href="#" class="nav__logo">
+            <img src="assets/img/logo.svg" alt="Delizia Cakes NG Logo" class="nav__logo-img">
+            Delizia <span>NG</span>
+         </a>
+
+         <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+               <li class="nav__item">
+                  <a href="#home" class="nav__link active-link">Home</a>
+               </li>
+               <li class="nav__item">
+                  <a href="#about" class="nav__link">About Us</a>
+               </li>
+               <li class="nav__item">
+                  <a href="#product" class="nav__link">Products</a>
+               </li>
+               <li class="nav__item">
+                  <a href="#new" class="nav__link">New</a>
+               </li>
+               <li class="nav__item">
+                  <a href="#contact" class="nav__link">Order</a>
+               </li>
+            </ul>
+
+            <!-- Close button -->
+            <div class="nav__close" id="nav-close">
+               <i class="ri-close-line"></i>
+            </div>
+         </div>
+
+         <!-- Cart icon -->
+         <div class="nav__actions">
+            <div class="nav__cart" id="cart-btn">
+               <i class="ri-shopping-cart-2-line"></i>
+               <span class="nav__cart-count" id="cart-count">0</span>
+            </div>
+
+            <!-- Toggle button -->
+            <div class="nav__toggle" id="nav-toggle">
+               <i class="ri-menu-4-line"></i>
+            </div>
+         </div>
+      </nav>
+   </header>
+
+   <!--==================== CART SIDEBAR ====================-->
+   <aside class="cart" id="cart-sidebar">
+      <div class="cart__container">
+         <div class="cart__header">
+            <h3 class="cart__title">Your Cart</h3>
+            <div class="cart__close" id="cart-close">
+               <i class="ri-close-line"></i>
+            </div>
+         </div>
+
+         <div class="cart__items" id="cart-items">
+            <!-- Cart items dynamically inserted -->
+            <p class="cart__empty" id="cart-empty">Your cart is empty</p>
+         </div>
+
+         <div class="cart__footer">
+            <div class="cart__total">
+               <span>Total:</span>
+               <span class="cart__total-price" id="cart-total">₦0</span>
+            </div>
+            <button class="cart__checkout button" id="checkout-btn">
+               Order via WhatsApp <i class="ri-whatsapp-line"></i>
+            </button>
+         </div>
+      </div>
+   </aside>
+   <div class="cart__overlay" id="cart-overlay"></div>
+
+   <!--==================== ORDER MODAL ====================-->
+   <div class="modal" id="order-modal">
+      <div class="modal__container">
+         <div class="modal__close" id="modal-close">
+            <i class="ri-close-line"></i>
+         </div>
+         <h3 class="modal__title">Complete Your Order</h3>
+         <p class="modal__subtitle">Fill in your details and we'll process your order via WhatsApp</p>
+
+         <form class="modal__form" id="order-form">
+            <div class="modal__group">
+               <label class="modal__label" for="order-name">Full Name</label>
+               <input type="text" class="modal__input" id="order-name" placeholder="e.g. Chioma Adebayo" required>
+            </div>
+
+            <div class="modal__group">
+               <label class="modal__label" for="order-phone">Phone Number</label>
+               <input type="tel" class="modal__input" id="order-phone" placeholder="+234 801 234 5678" required>
+            </div>
+
+            <div class="modal__group">
+               <label class="modal__label" for="order-address">Delivery Address (Lagos)</label>
+               <input type="text" class="modal__input" id="order-address" placeholder="e.g. 15 Admiralty Way, Lekki Phase 1" required>
+            </div>
+
+            <div class="modal__group">
+               <label class="modal__label" for="order-date">Delivery Date</label>
+               <input type="date" class="modal__input" id="order-date" required>
+            </div>
+
+            <div class="modal__group">
+               <label class="modal__label" for="order-notes">Special Instructions (Optional)</label>
+               <textarea class="modal__input modal__textarea" id="order-notes" placeholder="e.g. Write 'Happy Birthday Ade' on the cake, no nuts"></textarea>
+            </div>
+
+            <div class="modal__summary" id="order-summary">
+               <!-- Order summary inserted here -->
+            </div>
+
+            <button type="submit" class="modal__submit button">
+               Send Order via WhatsApp <i class="ri-whatsapp-line"></i>
+            </button>
+         </form>
+      </div>
+   </div>
+   <div class="modal__overlay" id="modal-overlay"></div>
+
+   <!--==================== MAIN ====================-->
+   <main class="main">
+      <!--==================== HOME SECTION ====================-->
+      <section class="home section" id="home">
+         <div class="home__container container">
+            <div class="home__data">
+               <h1 class="home__title">
+                  Premium Custom <span>Cakes</span> in Lagos
+               </h1>
+
+               <p class="home__description">
+                  We create exquisite handcrafted cakes made with love, premium 
+                  ingredients, and a taste of Nigerian warmth. From birthdays to 
+                  weddings, every celebration deserves sweetness.
+               </p>
+
+               <a href="#product" class="button">
+                  Explore Our Cakes <i class="ri-arrow-right-line"></i>
+               </a>
+            </div>
+
+            <div class="home__images">
+               <img src="assets/img/home-blob.svg" alt="" class="home__blob">
+               <img src="assets/img/home-balloons.png" alt="Festive balloons" class="home__balloons">
+               <img src="assets/img/home-slice-cake-1.png" alt="Cake slice" class="home__slice-1">
+               <img src="assets/img/home-slice-cake-2.png" alt="Cake slice" class="home__slice-2">
+               <img src="assets/img/home-base.png" alt="Cake stand" class="home__base">
+
+               <div class="home__swiper swiper">
+                  <div class="swiper-wrapper">
+                     <article class="home__article swiper-slide">
+                        <img src="assets/img/home-cake-1.png" alt="Delicious decorated cake" class="home__cake">
+                     </article>
+                     <article class="home__article swiper-slide">
+                        <img src="assets/img/home-cake-2.png" alt="Delicious decorated cake" class="home__cake">
+                     </article>
+                     <article class="home__article swiper-slide">
+                        <img src="assets/img/home-cake-3.png" alt="Delicious decorated cake" class="home__cake">
+                     </article>
+                     <article class="home__article swiper-slide">
+                        <img src="assets/img/home-cake-4.png" alt="Delicious decorated cake" class="home__cake">
+                     </article>
+                  </div>
+               </div>
+
+               <!-- Stickers -->
+               <img src="assets/img/sticker-1.svg" alt="" class="home__sticker home__sticker-1">
+               <img src="assets/img/sticker-2.svg" alt="" class="home__sticker home__sticker-2">
+               <img src="assets/img/sticker-3.svg" alt="" class="home__sticker home__sticker-3">
+               <img src="assets/img/sticker-4.svg" alt="" class="home__sticker home__sticker-4">
+            </div>
+
+            <!-- Decorative leaves -->
+            <img src="assets/img/leaf-1.png" alt="" class="home__leaf-1">
+            <img src="assets/img/leaf-2.png" alt="" class="home__leaf-2">
+         </div>
+      </section>
+
+      <!--==================== ABOUT SECTION ====================-->
+      <section class="about section" id="about">
+         <div class="about__container container grid">
+            <div class="about__data">
+               <h2 class="section__title">
+                  Our Passion For <br> Baking Cakes
+               </h2>
+
+               <p class="about__description">
+                  Born in the heart of Lagos, Delizia NG is a proudly Nigerian bakery 
+                  specializing in custom cakes, cupcakes, chin-chin, puff-puff cakes, 
+                  and a wide variety of gourmet desserts. Our passion for baking allows 
+                  us to create perfect sweet experiences for owambes, birthdays, 
+                  weddings, and every celebration in between.
+               </p>
+
+               <a href="#product" class="button">
+                  View Our Products <i class="ri-arrow-right-line"></i>
+               </a>
+            </div>
+
+            <div class="about__images">
+               <img src="assets/img/about-blob.svg" alt="" class="about__blob">
+               <img src="assets/img/about-img.png" alt="Pastry team creating cakes" class="about__img">
+               <img src="assets/img/about-cupcake-1.png" alt="Cupcake decoration" class="about__cupcake-1">
+               <img src="assets/img/about-cupcake-2.png" alt="Cupcake decoration" class="about__cupcake-2">
+               <img src="assets/img/about-cupcake-3.png" alt="Cupcake decoration" class="about__cupcake-3">
+               <img src="assets/img/leaf-3.png" alt="" class="about__leaf">
+            </div>
+         </div>
+      </section>
+
+      <!--==================== PRODUCTS SECTION ====================-->
+      <section class="product section" id="product">
+         <h2 class="section__title">Our Products</h2>
+
+         <div class="product__container container">
+            <div class="product__filters">
+               <button class="product__filter-btn active-filter" data-filter="strawberry">
+                  <i class="ri-cake-3-line"></i> Strawberry
+               </button>
+               <button class="product__filter-btn" data-filter="vanilla">
+                  <i class="ri-cake-2-line"></i> Vanilla
+               </button>
+               <button class="product__filter-btn" data-filter="chocolate">
+                  <i class="ri-cake-line"></i> Chocolate
+               </button>
+               <button class="product__filter-btn" data-filter="dried-fruit">
+                  <i class="ri-leaf-line"></i> Dried Fruit
+               </button>
+               <button class="product__filter-btn" data-filter="others">
+                  <i class="ri-sparkling-line"></i> Others
+               </button>
+            </div>
+
+            <div class="product__content">
+               <div class="product__swiper swiper">
+                  <div class="swiper-wrapper" id="product-list">
+                     <!-- Strawberry -->
+                     <article class="product__card swiper-slide" data-category="strawberry" data-name="Strawberry Shortcake" data-price="15000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-strawberry-1.png" alt="Strawberry Shortcake" class="product__img">
+                        <h3 class="product__name">Strawberry Shortcake</h3>
+                        <span class="product__price">₦15,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="strawberry" data-name="Fresh Strawberry Cream" data-price="18000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-strawberry-2.png" alt="Fresh Strawberry Cream" class="product__img">
+                        <h3 class="product__name">Fresh Strawberry Cream</h3>
+                        <span class="product__price">₦18,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="strawberry" data-name="Strawberry Delight" data-price="20000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-strawberry-3.png" alt="Strawberry Delight Cake" class="product__img">
+                        <h3 class="product__name">Strawberry Delight</h3>
+                        <span class="product__price">₦20,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <!-- Vanilla -->
+                     <article class="product__card swiper-slide" data-category="vanilla" data-name="Classic Vanilla Bean" data-price="12000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-vanilla-1.png" alt="Classic Vanilla Bean Cake" class="product__img">
+                        <h3 class="product__name">Classic Vanilla Bean</h3>
+                        <span class="product__price">₦12,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="vanilla" data-name="Vanilla Buttercream" data-price="14000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-vanilla-2.png" alt="Vanilla Buttercream Cake" class="product__img">
+                        <h3 class="product__name">Vanilla Buttercream</h3>
+                        <span class="product__price">₦14,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="vanilla" data-name="Soft Vanilla Sponge" data-price="16000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-vanilla-3.png" alt="Soft Vanilla Sponge Cake" class="product__img">
+                        <h3 class="product__name">Soft Vanilla Sponge</h3>
+                        <span class="product__price">₦16,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <!-- Chocolate -->
+                     <article class="product__card swiper-slide" data-category="chocolate" data-name="Chocolate Fudge Cake" data-price="22000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-chocolate-1.png" alt="Chocolate Fudge Cake" class="product__img">
+                        <h3 class="product__name">Chocolate Fudge Cake</h3>
+                        <span class="product__price">₦22,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="chocolate" data-name="Dark Chocolate Velvet" data-price="25000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-chocolate-2.png" alt="Dark Chocolate Velvet Cake" class="product__img">
+                        <h3 class="product__name">Dark Chocolate Velvet</h3>
+                        <span class="product__price">₦25,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="chocolate" data-name="Triple Chocolate Cake" data-price="28000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-chocolate-3.png" alt="Triple Chocolate Cake" class="product__img">
+                        <h3 class="product__name">Triple Chocolate Cake</h3>
+                        <span class="product__price">₦28,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <!-- Dried Fruit -->
+                     <article class="product__card swiper-slide" data-category="dried-fruit" data-name="Peanut & Banana Cake" data-price="17000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-dried-fruit-1.png" alt="Peanut And Banana Cake" class="product__img">
+                        <h3 class="product__name">Peanut & Banana Cake</h3>
+                        <span class="product__price">₦17,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="dried-fruit" data-name="Filled Walnut Cake" data-price="19000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-dried-fruit-2.png" alt="Filled Walnut Cake" class="product__img">
+                        <h3 class="product__name">Filled Walnut Cake</h3>
+                        <span class="product__price">₦19,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="dried-fruit" data-name="Glazed Pecan Cake" data-price="21000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-dried-fruit-3.png" alt="Glazed Pecan Cake" class="product__img">
+                        <h3 class="product__name">Glazed Pecan Cake</h3>
+                        <span class="product__price">₦21,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <!-- Others -->
+                     <article class="product__card swiper-slide" data-category="others" data-name="Chocolate Brownie" data-price="8000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-others-1.png" alt="Chocolate Brownie" class="product__img">
+                        <h3 class="product__name">Chocolate Brownie</h3>
+                        <span class="product__price">₦8,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="others" data-name="Cream Cupcake" data-price="5000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-others-2.png" alt="Cream Cupcake" class="product__img">
+                        <h3 class="product__name">Cream Cupcake</h3>
+                        <span class="product__price">₦5,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+
+                     <article class="product__card swiper-slide" data-category="others" data-name="Lemon Cake" data-price="13000">
+                        <img src="assets/img/products-blob.svg" alt="" class="product__blob">
+                        <img src="assets/img/product-others-3.png" alt="Lemon Cake" class="product__img">
+                        <h3 class="product__name">Lemon Cake</h3>
+                        <span class="product__price">₦13,000</span>
+                        <button class="product__add" aria-label="Add to cart">
+                           <i class="ri-add-line"></i>
+                        </button>
+                     </article>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== NEW SECTION ====================-->
+      <section class="new section" id="new">
+         <div class="new__container container">
+            <div class="new__data">
+               <h2 class="section__title">
+                  Try Our <br> New Creations
+               </h2>
+
+               <p class="new__description">
+                  Discover the latest from our Lagos bakery, where we constantly 
+                  create new desserts and cakes perfect for every Nigerian celebration — 
+                  from intimate birthdays to grand owambe parties.
+               </p>
+
+               <a href="#contact" class="button">
+                  Order Your Cake Now <i class="ri-arrow-right-line"></i>
+               </a>
+            </div>
+
+            <div class="new__content">
+               <span class="new__text">DELICIOUS</span>
+
+               <div class="new__swiper swiper">
+                  <div class="swiper-wrapper">
+                     <article class="new__card swiper-slide">
+                        <img src="assets/img/new-cake-1.png" alt="Premium Chocolate Cake" class="new__cake">
+                        <h3 class="new__name">Premium Chocolate</h3>
+                        <span class="new__price">₦35,000</span>
+                     </article>
+
+                     <article class="new__card swiper-slide">
+                        <img src="assets/img/new-cake-2.png" alt="Premium Vanilla Cake" class="new__cake">
+                        <h3 class="new__name">Premium Vanilla</h3>
+                        <span class="new__price">₦32,000</span>
+                     </article>
+
+                     <article class="new__card swiper-slide">
+                        <img src="assets/img/new-cake-3.png" alt="Premium Cherry Cake" class="new__cake">
+                        <h3 class="new__name">Premium Cherry</h3>
+                        <span class="new__price">₦30,000</span>
+                     </article>
+
+                     <article class="new__card swiper-slide">
+                        <img src="assets/img/new-cake-4.png" alt="Premium Blueberry Cake" class="new__cake">
+                        <h3 class="new__name">Premium Blueberry</h3>
+                        <span class="new__price">₦33,000</span>
+                     </article>
+
+                     <article class="new__card swiper-slide">
+                        <img src="assets/img/new-cake-5.png" alt="Premium Raspberry Cake" class="new__cake">
+                        <h3 class="new__name">Premium Raspberry</h3>
+                        <span class="new__price">₦31,000</span>
+                     </article>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!--==================== CONTACT SECTION ====================-->
+      <section class="contact section" id="contact">
+         <h2 class="section__title">
+            Order Your <br> Custom Cake Now!
+         </h2>
+
+         <div class="contact__container container grid">
+            <div class="contact__info">
+               <div class="contact__card">
+                  <i class="ri-map-pin-2-fill contact__card-icon"></i>
+                  <h3 class="contact__card-title">Location</h3>
+                  <address class="contact__card-address" itemscope itemtype="https://schema.org/LocalBusiness">
+                     25 Admiralty Way, <br> Lekki Phase 1, Lagos, Nigeria
+                  </address>
+               </div>
+
+               <div class="contact__card">
+                  <i class="ri-phone-fill contact__card-icon"></i>
+                  <h3 class="contact__card-title">Call Us</h3>
+                  <div class="contact__card-links">
+                     <a href="tel:+2348012345678" class="contact__card-link">+234 801 234 5678</a>
+                     <a href="tel:+2349098765432" class="contact__card-link">+234 909 876 5432</a>
+                  </div>
+               </div>
+
+               <div class="contact__card">
+                  <i class="ri-time-fill contact__card-icon"></i>
+                  <h3 class="contact__card-title">Operational Hours</h3>
+                  <p class="contact__card-schedule" itemprop="openingHours" content="Mo-Sa 08:00-20:00">
+                     Monday - Saturday: 8am - 8pm
+                  </p>
+                  <p class="contact__card-schedule" itemprop="openingHours" content="Su 10:00-18:00">
+                     Sunday: 10am - 6pm
+                  </p>
+               </div>
+
+               <div class="contact__card">
+                  <i class="ri-message-3-fill contact__card-icon"></i>
+                  <h3 class="contact__card-title">Messages</h3>
+                  <div class="contact__card-links">
+                     <a href="https://api.whatsapp.com/send?phone=2348012345678&text=Hello!%20I'd%20like%20to%20order%20a%20cake." class="contact__card-link" target="_blank">
+                        <i class="ri-whatsapp-line"></i> WhatsApp
+                     </a>
+                     <a href="mailto:delizia.ng@email.com" class="contact__card-link">
+                        <i class="ri-mail-line"></i> delizia.ng@email.com
+                     </a>
+                  </div>
+               </div>
+            </div>
+
+            <div class="contact__map">
+               <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.7272285945!2d3.4589!3d6.4281!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103bf53aec4dd92d%3A0x5e34fe6b30602be0!2sLekki%20Phase%201%2C%20Lagos!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng"
+                  width="100%" 
+                  height="400" 
+                  style="border:0;" 
+                  allowfullscreen="" 
+                  loading="lazy" 
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Delizia Cakes NG Location - Lekki Phase 1, Lagos">
+               </iframe>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <!--==================== FOOTER ====================-->
+   <footer class="footer">
+      <div class="footer__container container">
+         <img src="assets/img/footer-blob.svg" alt="" class="footer__blob">
+
+         <a href="#" class="footer__logo">
+            <img src="assets/img/logo-dark.svg" alt="Delizia Cakes NG" class="footer__logo-img">
+            Delizia <span>NG</span>
+         </a>
+
+         <div class="footer__social">
+            <a href="https://www.facebook.com/" class="footer__social-link" target="_blank" aria-label="Facebook">
+               <i class="ri-facebook-circle-fill"></i>
+            </a>
+            <a href="https://www.instagram.com/" class="footer__social-link" target="_blank" aria-label="Instagram">
+               <i class="ri-instagram-fill"></i>
+            </a>
+            <a href="https://x.com/" class="footer__social-link" target="_blank" aria-label="X/Twitter">
+               <i class="ri-twitter-x-fill"></i>
+            </a>
+            <a href="https://wa.me/2348012345678" class="footer__social-link" target="_blank" aria-label="WhatsApp">
+               <i class="ri-whatsapp-fill"></i>
+            </a>
+         </div>
+
+         <p class="footer__copy">&#169; 2026 Delizia Cakes NG. All Rights Reserved.</p>
+      </div>
+   </footer>
+
+   <!--========== SCROLL UP ==========-->
+   <a href="#" class="scrollup" id="scroll-up">
+      <i class="ri-arrow-up-s-line"></i>
+   </a>
+
+   <!--=============== SCROLLREVEAL ===============-->
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollReveal.js/4.0.9/scrollreveal.min.js"></script>
+   
+   <!--=============== SWIPER JS ===============-->
+   <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+
+   <!--=============== MAIN JS ===============-->
+   <script src="assets/js/main.js"></script>
+</body>
+</html>
